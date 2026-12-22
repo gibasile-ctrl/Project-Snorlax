@@ -16,6 +16,22 @@ try {
 } catch (_) {}
 try { catalogOwned = JSON.parse(localStorage.getItem(CATALOG_KEY) || "{}"); } catch (_) {}
 try { catalogCards = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || "[]"); } catch (_) {}
+
+// Supplemental verified card: keep this available even when the live card API
+// is unavailable or an older catalog is already cached on the device.
+const verifiedSupplemental = {
+  id: "mcd26-014-en",
+  name: "Snorlax",
+  localId: "014/015",
+  setId: "mcd26",
+  setName: "McDonald's Collection 2026",
+  image: "",
+  variants: [{ key: "standard", label: "Standard · Non-holo" }]
+};
+if (!catalogCards.some(c => c.id === verifiedSupplemental.id)) {
+  catalogCards.push(verifiedSupplemental);
+  try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(catalogCards)); } catch (_) {}
+}
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
   state.cards = Array.isArray(saved.cards) ? saved.cards : [];
