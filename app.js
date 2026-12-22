@@ -105,7 +105,7 @@ async function loadCatalog(force) {
   }];
   for (const extra of supplemental) {
     const exists = results.some(c =>
-      (String(c.localId||"").replace(/\\s/g,"") === extra.localId.replace(/\\s/g,"") &&
+      (String(c.localId||"").replace(/\s/g,"") === extra.localId.replace(/\s/g,"") &&
        /mcdonald/i.test(c.setName||""))
     );
     if (!exists) results.push(extra);
