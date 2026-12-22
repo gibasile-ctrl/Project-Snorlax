@@ -1,5 +1,7 @@
 const STORAGE_KEY = "project-snorlax-v1";
 let state = { cards: [], cameos: [] };
+let roadmapChecks = {};
+try { roadmapChecks = JSON.parse(localStorage.getItem("project-snorlax-roadmap-checks") || "{}"); } catch (_) {}
 try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); state.cards = Array.isArray(saved.cards) ? saved.cards : []; state.cameos = Array.isArray(saved.cameos) ? saved.cameos : []; } catch (_) {}
 const $ = (s) => document.querySelector(s);
 const money = (n) => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(n)||0);
@@ -49,4 +51,5 @@ $("#cancel-modal").addEventListener("click",()=>$("#card-dialog").close());
 $("#collection-search").addEventListener("input",render);
 $("#condition-filter").addEventListener("change",render);
 render();
+document.querySelectorAll("[data-roadmap-check]").forEach(box=>{box.checked=!!roadmapChecks[box.dataset.roadmapCheck];box.addEventListener("change",()=>{roadmapChecks[box.dataset.roadmapCheck]=box.checked;localStorage.setItem("project-snorlax-roadmap-checks",JSON.stringify(roadmapChecks));});});
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
