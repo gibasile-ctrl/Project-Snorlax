@@ -3,7 +3,7 @@ let state = { cards: [], cameos: [] };
 let roadmapChecks = {};
 try { roadmapChecks = JSON.parse(localStorage.getItem("project-snorlax-roadmap-checks") || "{}"); } catch (_) {}
 try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); state.cards = Array.isArray(saved.cards) ? saved.cards : []; state.cameos = Array.isArray(saved.cameos) ? saved.cameos : []; } catch (_) {}
-const $ = (s) => document.querySelector(s);
+const $ = (s) => document.querySelector(s);\nlet scanImageUrl = null;\nlet scanText = "";
 const money = (n) => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(n)||0);
 function save(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); render(); }
 function showView(name){
@@ -38,7 +38,7 @@ document.addEventListener("click",e=>{
  const view=e.target.closest("[data-view]"); if(view){showView(view.dataset.view);return;}
  const action=e.target.closest("[data-action]")?.dataset.action;
  if(action==="add-card")openModal("primary");
- if(action==="add-cameo")openModal("cameo");
+ if(action==="add-cameo")openModal("cameo");\n if(action==="scan-card"){const d=$("#scan-dialog");if(!d.open)d.showModal();}
 });
 $("#card-form").addEventListener("submit",e=>{
  e.preventDefault(); const f=new FormData(e.currentTarget); const c=Object.fromEntries(f.entries());
@@ -46,7 +46,7 @@ $("#card-form").addEventListener("submit",e=>{
  (c.kind==="cameo"?state.cameos:state.cards).push(c);
  save(); $("#card-dialog").close(); showView(c.kind==="cameo"?"cameos":"collection");
 });
-$("#close-modal").addEventListener("click",()=>$("#card-dialog").close());
+$("#close-modal").addEventListener("click",()=>$("#card-dialog").close());\n$("#close-scan").addEventListener("click",()=>$("#scan-dialog").close());\n$("#scan-file").addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;if(scanImageUrl)URL.revokeObjectURL(scanImageUrl);scanImageUrl=URL.createObjectURL(file);$("#scan-preview").src=scanImageUrl;$("#scan-preview").hidden=false;$("#run-scan").disabled=false;$("#scan-result").hidden=true;$("#scan-status").textContent="Photo ready. Tap Read card text to start recognition.";});\nasync function loadOcr(){if(window.Tesseract)return window.Tesseract;$("#scan-status").textContent="Loading the text reader… requires an internet connection the first time.";await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=resolve;s.onerror=()=>reject(new Error("Could not load the text reader. Check your internet connection and try again."));document.head.appendChild(s);});return window.Tesseract;}\n$("#run-scan").addEventListener("click",async()=>{if(!scanImageUrl)return;const btn=$("#run-scan");btn.disabled=true;$("#scan-result").hidden=true;try{const t=await loadOcr();$("#scan-status").textContent="Reading the card… this can take a little while.";const result=await t.recognize(scanImageUrl,"eng",{logger:m=>{if(m.status==="recognizing text")$("#scan-status").textContent=`Reading card text… ${Math.round((m.progress||0)*100)}%`;}});scanText=(result.data.text||"").trim();$("#scan-text").value=scanText;$("#scan-result").hidden=false;$("#scan-status").textContent=scanText?"Text found. Check it carefully before adding the card.":"No clear text found. Try a brighter, straighter photo.";}catch(err){$("#scan-status").textContent=err.message||"The card could not be read. Try another photo.";}finally{btn.disabled=false;}});\n$("#use-scan").addEventListener("click",()=>{const text=$("#scan-text").value.trim();const lines=text.split(/\\n/).map(x=>x.trim()).filter(Boolean);const form=$("#card-form");form.reset();form.elements.kind.value="primary";form.elements.name.value=/snorlax/i.test(text)?"Snorlax":(lines[0]||"");const number=text.match(/\\b\\d{1,3}\\s*\\/\\s*\\d{1,3}\\b/);if(number)form.elements.number.value=number[0].replace(/\\s/g,"");form.elements.notes.value="Scanned text (please verify):\\n"+text;$("#modal-title").textContent="Confirm scanned card details";$("#scan-dialog").close();$("#card-dialog").showModal();});
 $("#cancel-modal").addEventListener("click",()=>$("#card-dialog").close());
 $("#collection-search").addEventListener("input",render);
 $("#condition-filter").addEventListener("change",render);
