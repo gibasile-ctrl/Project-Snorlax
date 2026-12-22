@@ -96,6 +96,20 @@ async function loadCatalog(force) {
    }));
    results.push(...batch);if(status)status.textContent="Checking card details… "+results.length+" of "+briefs.length;
   }
+  // Verified supplemental entry: this newer McDonald's set was not present in the
+  // TCGdex name search when the catalog was loaded. Keep it in the checklist.
+  const supplemental = [{
+    id:"mcd26-014-en",name:"Snorlax",localId:"014/015",setId:"mcd26",
+    setName:"McDonald's Collection 2026",image:"",
+    variants:[{key:"standard",label:"Standard · Non-holo"}]
+  }];
+  for (const extra of supplemental) {
+    const exists = results.some(c =>
+      (String(c.localId||"").replace(/\\s/g,"") === extra.localId.replace(/\\s/g,"") &&
+       /mcdonald/i.test(c.setName||""))
+    );
+    if (!exists) results.push(extra);
+  }
   catalogCards=results.sort((a,b)=>(a.setName||"").localeCompare(b.setName||"")||String(a.localId).localeCompare(String(b.localId),undefined,{numeric:true}));
   localStorage.setItem(CATALOG_CACHE_KEY,JSON.stringify(catalogCards));renderCatalog();
  }catch(e){if(status)status.textContent="Could not load checklist: "+e.message+" Try again when connected.";}
