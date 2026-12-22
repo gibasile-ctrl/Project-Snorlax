@@ -132,8 +132,31 @@ async function loadCatalog(force) {
  finally{if(button)button.disabled=false;}
 }
 
+function getCollectionCards() {
+  const manualCards = state.cards.filter(card => !card.catalogKey);
+  const catalogEntries = [];
+  for (const card of catalogCards) {
+    const variants = card.variants?.length ? card.variants : [{key:"standard",label:"Standard"}];
+    for (const variant of variants) {
+      const catalogKey = card.id + "|" + variant.key;
+      if (!catalogOwned[catalogKey]) continue;
+      // Avoid duplicate rows if an earlier app version already copied this
+      // catalog checkbox into state.cards.
+      if (state.cards.some(saved => saved.catalogKey === catalogKey)) continue;
+      catalogEntries.push({
+        kind:"card", catalogKey, name:card.name||"Snorlax",
+        set:card.setName||card.setId||"", number:card.localId||"",
+        condition:"Near Mint", language:"English",
+        variant:variant.label||"Standard", date:"Added from catalog", price:0
+      });
+    }
+  }
+  return [...manualCards, ...state.cards.filter(card => !!card.catalogKey), ...catalogEntries];
+}
+
 function render() {
-  $("#owned-count").textContent = state.cards.length;
+  const collectionCards = getCollectionCards();
+  $("#owned-count").textContent = collectionCards.length;
   const spent = state.cards.reduce((sum, card) => sum + (Number(card.price) || 0), 0);
   $("#spent-value").textContent = money(spent);
   const total=catalogCards.reduce((n,c)=>n+(c.variants?.length||1),0);
@@ -142,20 +165,20 @@ function render() {
   if($("#catalog-progress"))$("#catalog-progress").textContent=total?owned+" of "+total+" print variants marked owned":"Checklist not loaded yet";
   renderCatalog();
 
-  const recent = [...state.cards].slice(-3).reverse();
+  const recent = collectionCards.slice(-3).reverse();
   $("#recent-list").innerHTML = recent.length
     ? recent.map(cardMarkup).join("")
     : `<div class="empty-state"><div class="empty-icon">▤</div><b>Your collection starts here</b><p>Add your first Snorlax card and it'll show up here.</p><button class="outline-btn" data-action="add-card">Add your first card</button></div>`;
 
   const search = ($("#collection-search")?.value || "").toLowerCase();
   const condition = $("#condition-filter")?.value || "";
-  const filtered = state.cards.filter((card) =>
+  const filtered = collectionCards.filter((card) =>
     (!condition || card.condition === condition) &&
     [card.name, card.set, card.number, card.variant, card.language].join(" ").toLowerCase().includes(search)
   );
   $("#collection-list").innerHTML = filtered.length
     ? filtered.map(cardMarkup).join("")
-    : `<div class="content-card empty-table">${state.cards.length ? "No cards match that search." : "Your collection is empty. Add your first card to get started."}</div>`;
+    : `<div class="content-card empty-table">${collectionCards.length ? "No cards match that search." : "Your collection is empty. Add your first card to get started."}</div>`;
 
   $("#cameo-list").innerHTML = state.cameos.length
     ? state.cameos.map(cardMarkup).join("")
