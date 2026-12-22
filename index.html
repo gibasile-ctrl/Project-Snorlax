@@ -16,6 +16,7 @@
       <div class="side-label">COLLECTION</div>
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-item active" data-view="dashboard"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="roadmap"><span>✦</span> Snorlax Roadmap</button>
         <button class="nav-item" data-view="collection"><span>▤</span> My Collection</button>
         <button class="nav-item" data-view="catalog"><span>▦</span> Card Catalog</button>
         <button class="nav-item" data-view="cameos"><span>◉</span> Cameos</button>
@@ -42,6 +43,37 @@
           </div>
           <div class="footer-note">Made for the love of Snorlax. <span>PROJECT SNORLAX · 2027</span></div>
         </div>
+        <div id="view-roadmap" class="view">
+          <div class="page-heading"><div><div class="eyebrow">YOUR COLLECTING GAME PLAN</div><h1>The Snorlax Roadmap</h1><p class="subheading">A thoughtful plan for building the collection without buying blindly.</p></div></div>
+          <section class="roadmap-feature">
+            <div class="roadmap-feature-copy"><span class="roadmap-kicker">YOUR NEXT BEST MOVE</span><h2>Build the checklist before the shopping list.</h2><p>First, establish exactly which English Snorlax cards and variants exist. Then every purchase can move a real completion goal forward.</p><span class="roadmap-budget">COLLECTING BUDGET · $50 / MONTH · UNUSED FUNDS ROLL OVER</span></div>
+            <div class="roadmap-emblem">S</div>
+          </section>
+          <div class="roadmap-section-heading"><div><h2>Your collecting order</h2><p>Work through these stages at your own pace.</p></div></div>
+          <div class="roadmap-phases">
+            <article class="roadmap-phase"><span class="phase-number">01</span><div><span class="phase-status">FIRST · FOUNDATION</span><h3>Verify the English master checklist</h3><p>Identify every English card where Snorlax is the named subject. Record set, card number, release, finish, promo status, stamps and known print variations. Keep cameos separate.</p><ul><li>Confirm each card against reliable set or card references.</li><li>Separate distinct variants so progress is accurate.</li><li>Don't treat the preliminary list as complete until audited.</li></ul></div></article>
+            <article class="roadmap-phase"><span class="phase-number">02</span><div><span class="phase-status">NEXT · BUILD MOMENTUM</span><h3>Collect accessible English cards</h3><p>Once the checklist is verified, start with reasonably priced missing cards. Prioritize clean raw copies and bundle purchases when shipping makes sense.</p><ul><li>Near Mint is the preference; Lightly Played is acceptable for costly vintage.</li><li>Compare recent sold prices, not just asking prices.</li><li>Check card number, language, finish and photos before paying.</li></ul></div></article>
+            <article class="roadmap-phase"><span class="phase-number">03</span><div><span class="phase-status">ONGOING · SAVE & TARGET</span><h3>Plan for vintage, promos and tougher finds</h3><p>Set aside rolled-over budget for higher-cost cards. Don't let one exciting listing consume the whole year's plan.</p><ul><li>Keep a short wanted list ranked by priority and price.</li><li>Ask for clear front and back photos.</li><li>Factor shipping and condition into the total cost.</li></ul></div></article>
+            <article class="roadmap-phase"><span class="phase-number">04</span><div><span class="phase-status">EXPANSION · AFTER ENGLISH</span><h3>Expand into Japanese and other languages</h3><p>After the English checklist is in good shape, create language-specific checklists and track their printings separately.</p><ul><li>Keep language and regional releases distinct.</li><li>Add cameos when you find them, without letting them distract from the core goal.</li></ul></div></article>
+          </div>
+          <div class="roadmap-lower-grid">
+            <section class="content-card"><div class="card-heading"><div><h3>Collector's buying checklist</h3><p>Run through this before every purchase.</p></div></div><div class="buyer-checklist">
+              <label><input type="checkbox" data-roadmap-check="identity"> Exact card name, set and number match</label>
+              <label><input type="checkbox" data-roadmap-check="language"> Language and regional release confirmed</label>
+              <label><input type="checkbox" data-roadmap-check="variant"> Holo / reverse / promo / stamp variant confirmed</label>
+              <label><input type="checkbox" data-roadmap-check="condition"> Condition checked from clear front and back photos</label>
+              <label><input type="checkbox" data-roadmap-check="price"> Total price compared, including shipping</label>
+              <label><input type="checkbox" data-roadmap-check="duplicate"> Checked my tracker to avoid a duplicate</label>
+            </div></section>
+            <section class="content-card milestones-card"><div class="card-heading"><div><h3>Collection milestones</h3><p>Small wins on the way to the big one.</p></div></div>
+              <div class="milestone-row"><span>✦</span><div><b>First Snorlax card</b><small>Start the binder.</small></div></div>
+              <div class="milestone-row"><span>✦</span><div><b>First vintage card</b><small>Add a piece of Snorlax history.</small></div></div>
+              <div class="milestone-row"><span>✦</span><div><b>First promo or special variant</b><small>Find something outside a standard set.</small></div></div>
+              <div class="milestone-row"><span>✦</span><div><b>English checklist complete</b><small>Then begin the international chapter.</small></div></div>
+            </section>
+          </div>
+          <div class="roadmap-note"><b>Our rule:</b> verify first, buy second. The checklist is still being audited, so this roadmap deliberately avoids naming a specific first purchase until we can confirm the full English catalog.</div>
+        </div>
         <div id="view-collection" class="view">
           <div class="page-heading"><div><div class="eyebrow">YOUR CARDS</div><h1>My Collection</h1><p class="subheading">Every card you've added to your vault.</p></div><button class="primary-btn" data-action="add-card">＋ Add a card</button></div>
           <div class="toolbar"><input id="collection-search" type="search" placeholder="Search your collection…" aria-label="Search collection"><select id="condition-filter" aria-label="Filter by condition"><option value="">All conditions</option><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option></select></div>
@@ -63,7 +95,7 @@
       </section>
     </main>
   </div>
-  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="dashboard"><span>⌂</span>Home</button><button data-view="collection"><span>▤</span>Collection</button><button data-view="catalog"><span>▦</span>Catalog</button><button data-view="cameos"><span>◉</span>Cameos</button><button data-view="purchases"><span>↗</span>Buys</button></nav>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="dashboard"><span>⌂</span>Home</button><button data-view="roadmap"><span>✦</span>Roadmap</button><button data-view="collection"><span>▤</span>Collection</button><button data-view="catalog"><span>▦</span>Catalog</button><button data-view="cameos"><span>◉</span>Cameos</button><button data-view="purchases"><span>↗</span>Buys</button></nav>
   <dialog id="card-dialog" class="modal"><form id="card-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">COLLECTION ENTRY</div><h2 id="modal-title">Add a Snorlax card</h2></div><button type="button" class="close-btn" id="close-modal" aria-label="Close">×</button></div><label>Card name<input name="name" required placeholder="e.g. Snorlax"></label><div class="form-row"><label>Set / series<input name="set" placeholder="Set name"></label><label>Card number<input name="number" placeholder="e.g. 011/102"></label></div><div class="form-row"><label>Language<select name="language"><option>English</option><option>Japanese</option><option>Other</option></select></label><label>Variant / finish<input name="variant" placeholder="Holo, reverse holo…"></label></div><div class="form-row"><label>Condition<select name="condition"><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option></select></label><label>Price paid ($)<input name="price" type="number" min="0" step="0.01" placeholder="0.00"></label></div><label>Purchase date<input name="date" type="date"></label><label>Notes<textarea name="notes" rows="2" placeholder="Seller, stamp, print details…"></textarea></label><input type="hidden" name="kind" value="primary"><div class="modal-actions"><button type="button" class="outline-btn" id="cancel-modal">Cancel</button><button type="submit" class="primary-btn">Save card</button></div></form></dialog>
   <script src="app.js"></script>
 </body>
