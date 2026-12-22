@@ -28,7 +28,7 @@
       <header class="topbar"><div class="mobile-brand"><span class="brand-mark">S</span><b>PROJECT SNORLAX</b></div><div class="topbar-right"><span class="status-dot"></span><span>Collection workspace</span></div></header>
       <section class="page-wrap">
         <div id="view-dashboard" class="view active">
-          <div class="page-heading"><div><div class="eyebrow">YOUR PERSONAL COLLECTION VAULT</div><h1>Welcome to <span>Project Snorlax.</span></h1><p class="subheading">Every Snorlax card has a place here. Let's build something legendary.</p></div><button class="primary-btn" data-action="add-card">＋ Add a card</button></div>
+          <div class="page-heading"><div><div class="eyebrow">YOUR PERSONAL COLLECTION VAULT</div><h1>Welcome to <span>Project Snorlax.</span></h1><p class="subheading">Every Snorlax card has a place here. Let's build something legendary.</p></div><div class="heading-actions"><button class="scan-btn" data-action="scan-card">▣ Scan a card</button><button class="primary-btn" data-action="add-card">＋ Add a card</button></div></div>
           <div class="hero-panel"><div class="hero-copy"><div class="hero-kicker">THE ULTIMATE SNORLAX COLLECTION</div><h2>Gotta collect<br><em>them all.</em></h2><p>A complete record of your Snorlax TCG journey, one card at a time.</p><div class="hero-tags"><span>ENGLISH FIRST</span><span>RAW / UNGRADED</span><span>ALL VARIANTS</span></div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="snorlax-symbol">S</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span></div></div>
           <div class="section-title"><div><h2>Collection at a glance</h2><p>Your progress starts here.</p></div><span class="live-label"><i></i> LIVE TRACKING</span></div>
           <div class="stats-grid">
@@ -75,7 +75,7 @@
           <div class="roadmap-note"><b>Our rule:</b> verify first, buy second. The checklist is still being audited, so this roadmap deliberately avoids naming a specific first purchase until we can confirm the full English catalog.</div>
         </div>
         <div id="view-collection" class="view">
-          <div class="page-heading"><div><div class="eyebrow">YOUR CARDS</div><h1>My Collection</h1><p class="subheading">Every card you've added to your vault.</p></div><button class="primary-btn" data-action="add-card">＋ Add a card</button></div>
+          <div class="page-heading"><div><div class="eyebrow">YOUR CARDS</div><h1>My Collection</h1><p class="subheading">Every card you've added to your vault.</p></div><div class="heading-actions"><button class="scan-btn" data-action="scan-card">▣ Scan a card</button><button class="primary-btn" data-action="add-card">＋ Add a card</button></div></div>
           <div class="toolbar"><input id="collection-search" type="search" placeholder="Search your collection…" aria-label="Search collection"><select id="condition-filter" aria-label="Filter by condition"><option value="">All conditions</option><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option></select></div>
           <div id="collection-list" class="card-grid"></div>
         </div>
@@ -97,6 +97,17 @@
   </div>
   <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="dashboard"><span>⌂</span>Home</button><button data-view="roadmap"><span>✦</span>Roadmap</button><button data-view="collection"><span>▤</span>Collection</button><button data-view="catalog"><span>▦</span>Catalog</button><button data-view="cameos"><span>◉</span>Cameos</button><button data-view="purchases"><span>↗</span>Buys</button></nav>
   <dialog id="card-dialog" class="modal"><form id="card-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">COLLECTION ENTRY</div><h2 id="modal-title">Add a Snorlax card</h2></div><button type="button" class="close-btn" id="close-modal" aria-label="Close">×</button></div><label>Card name<input name="name" required placeholder="e.g. Snorlax"></label><div class="form-row"><label>Set / series<input name="set" placeholder="Set name"></label><label>Card number<input name="number" placeholder="e.g. 011/102"></label></div><div class="form-row"><label>Language<select name="language"><option>English</option><option>Japanese</option><option>Other</option></select></label><label>Variant / finish<input name="variant" placeholder="Holo, reverse holo…"></label></div><div class="form-row"><label>Condition<select name="condition"><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option></select></label><label>Price paid ($)<input name="price" type="number" min="0" step="0.01" placeholder="0.00"></label></div><label>Purchase date<input name="date" type="date"></label><label>Notes<textarea name="notes" rows="2" placeholder="Seller, stamp, print details…"></textarea></label><input type="hidden" name="kind" value="primary"><div class="modal-actions"><button type="button" class="outline-btn" id="cancel-modal">Cancel</button><button type="submit" class="primary-btn">Save card</button></div></form></dialog>
+  <dialog id="scan-dialog" class="modal scan-modal">
+    <div class="scan-content">
+      <div class="modal-head"><div><div class="eyebrow">CAMERA & CARD READER</div><h2>Scan a Pokémon card</h2></div><button type="button" class="close-btn" id="close-scan" aria-label="Close">×</button></div>
+      <p class="scan-intro">Take a clear photo of the card front or choose an image. We'll read the printed text and suggest details for you to confirm.</p>
+      <label class="scan-upload"> <span class="upload-icon">＋</span><b>Choose or photograph card</b><small>Best results: straight-on photo, good lighting, full card visible.</small><input id="scan-file" type="file" accept="image/*" capture="environment"></label>
+      <img id="scan-preview" class="scan-preview" alt="Selected card preview" hidden>
+      <button type="button" class="primary-btn scan-run" id="run-scan" disabled>Read card text</button>
+      <div id="scan-status" class="scan-status" aria-live="polite">Your image stays in this browser while it is being read.</div>
+      <div id="scan-result" class="scan-result" hidden><label>Text detected <textarea id="scan-text" rows="6" placeholder="Detected card text will appear here"></textarea></label><p class="scan-hint">This is text recognition, not a guaranteed card identification. Please check the card number, set and finish yourself.</p><button type="button" class="primary-btn" id="use-scan">Use details in collection form</button></div>
+    </div>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
