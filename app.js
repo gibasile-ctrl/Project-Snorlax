@@ -166,7 +166,37 @@ function render() {
     : '<div class="empty-table">Your purchase history will appear here when you log a card.</div>';
 }
 
-document.addEventListener("change",event=>{const box=event.target.closest("[data-catalog-owned]");if(!box)return;catalogOwned[box.dataset.catalogOwned]=box.checked;localStorage.setItem(CATALOG_KEY,JSON.stringify(catalogOwned));render();});
+document.addEventListener("change",event=>{
+  const box=event.target.closest("[data-catalog-owned]");
+  if(!box)return;
+  const catalogKey=box.dataset.catalogOwned;
+  catalogOwned[catalogKey]=box.checked;
+  const [cardId,variantKey]=catalogKey.split("|");
+  const catalogCard=catalogCards.find(c=>c.id===cardId);
+  const variant=catalogCard?.variants?.find(v=>v.key===variantKey);
+  if(box.checked && catalogCard){
+    // Checking a catalog printing also adds it to the user's personal collection.
+    if(!state.cards.some(card=>card.catalogKey===catalogKey)){
+      state.cards.push({
+        kind:"card",
+        catalogKey,
+        name:catalogCard.name||"Snorlax",
+        set:catalogCard.setName||catalogCard.setId||"",
+        number:catalogCard.localId||"",
+        condition:"Near Mint",
+        language:"English",
+        variant:variant?.label||"Standard",
+        date:new Date().toISOString().slice(0,10),
+        price:0
+      });
+    }
+  }else if(!box.checked){
+    // Only remove the collection entry created by this catalog checkbox.
+    state.cards=state.cards.filter(card=>card.catalogKey!==catalogKey);
+  }
+  localStorage.setItem(CATALOG_KEY,JSON.stringify(catalogOwned));
+  save();
+});
 $("#catalog-search")?.addEventListener("input",renderCatalog);
 document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view]");
