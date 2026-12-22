@@ -237,15 +237,27 @@ $("#run-scan").addEventListener("click", async () => {
 
 $("#use-scan").addEventListener("click", () => {
   const detectedText = $("#scan-text").value.trim();
-  const lines = detectedText.split("\n").map((line) => line.trim()).filter(Boolean);
+  const normalized = detectedText.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const match = catalogCards.find(card => {
+    const name = String(card.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    return name.length > 4 && normalized.includes(name);
+  });
   const form = $("#card-form");
   form.reset();
   form.elements.namedItem("kind").value = "primary";
-  form.elements.namedItem("name").value = /snorlax/i.test(detectedText) ? "Snorlax" : (lines[0] || "");
-  const number = detectedText.match(/\b\d{1,3}\s*\/\s*\d{1,3}\b/);
-  if (number) form.elements.namedItem("number").value = number[0].replace(/\s/g, "");
-  form.elements.namedItem("notes").value = "Scanned text (please verify):\n" + detectedText;
-  $("#modal-title").textContent = "Confirm scanned card details";
+  if (match) {
+    form.elements.namedItem("name").value = match.name;
+    form.elements.namedItem("set").value = match.setName || "";
+    form.elements.namedItem("number").value = match.localId || "";
+    form.elements.namedItem("language").value = "English";
+    form.elements.namedItem("notes").value = "Suggested catalog match: " + match.name + " — " + (match.setName || match.setId) + " #" + match.localId + ". Verify the physical card and finish before saving.\n\nOCR text:\n" + detectedText;
+  } else {
+    const number = detectedText.match(/\b(?:\d{1,3}\s*\/\s*\d{1,3}|[A-Z]{2,5}\s*\d{1,4})\b/i);
+    if (number) form.elements.namedItem("number").value = number[0].replace(/\s/g, "");
+    form.elements.namedItem("name").value = /\bsnorlax\b/i.test(detectedText) ? "Snorlax" : "";
+    form.elements.namedItem("notes").value = "No confident catalog match. Please verify and enter the details manually.\n\nOCR text:\n" + detectedText;
+  }
+  $("#modal-title").textContent = match ? "Review suggested card match" : "Review scanned card details";
   $("#scan-dialog").close();
   $("#card-dialog").showModal();
 });
