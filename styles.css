@@ -16,3 +16,14 @@
 
 .catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:14px}.catalog-tools b{font:800 13px Manrope;color:#29465b}.catalog-tools p{font-size:10px;line-height:1.5;color:#83909a;margin:5px 0 0;max-width:650px}.catalog-list{display:grid;gap:10px}.catalog-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}.catalog-card-main{display:flex;align-items:center;gap:13px}.catalog-card-main img,.catalog-placeholder{width:56px;height:78px;object-fit:contain;border-radius:5px;background:#f1f5f7;flex:none}.catalog-placeholder{display:grid;place-items:center;color:#7192a8;font:800 25px Manrope}.catalog-card-info{min-width:0}.catalog-card-info h3{font:800 13px Manrope;margin:0 0 4px}.catalog-card-info p{font-size:10px;color:#73818b;margin:0 0 5px}.catalog-card-info small{font-size:9px;color:#4d829f}.catalog-variants{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0 69px}.catalog-variants label{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e4eaee;border-radius:8px;background:#fafcfd;font-size:10px;color:#566a78;cursor:pointer}.catalog-variants input{accent-color:#2c6f9d;margin:0}.catalog-disclaimer{margin-top:14px;padding:12px 14px;background:#fbf8ef;border:1px solid #f0ead9;border-radius:9px;color:#81785f;font-size:10px;line-height:1.6}
 @media(max-width:720px){.catalog-tools{align-items:stretch;flex-direction:column}.catalog-tools button{width:100%}.catalog-variants{margin-left:0}.catalog-card{padding:12px}.catalog-card-main img,.catalog-placeholder{width:48px;height:68px}}
+
+/* Prevent iPhone Safari from auto-zooming when a form field receives focus.
+   iOS requires form-control text to be at least 16px. */
+@media (max-width: 720px) {
+  input, select, textarea,
+  .toolbar input, .toolbar select,
+  .modal input, .modal select, .modal textarea,
+  .scan-result textarea {
+    font-size: 16px !important;
+  }
+}
